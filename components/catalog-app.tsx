@@ -1,14 +1,59 @@
 "use client";
-import{useEffect,useMemo,useState}from"react";import{Check,ChevronLeft,Minus,Plus,Search,ShoppingBag,Store,Trash2,X}from"lucide-react";import type{Product}from"@/lib/catalog";import{categoryLabels}from"@/lib/catalog";
-type Cart=Record<string,number>;type Step="shop"|"cart"|"checkout"|"success";
-export default function CatalogApp(){const[products,setProducts]=useState<Product[]>([]),[cart,setCart]=useState<Cart>({}),[search,setSearch]=useState(""),[category,setCategory]=useState("All"),[mode,setMode]=useState<"retail"|"wholesale">("retail"),[step,setStep]=useState<Step>("shop"),[orderId,setOrderId]=useState(""),[busy,setBusy]=useState(false);
-useEffect(()=>{fetch("/api/products").then(r=>r.json()).then(setProducts);const saved=localStorage.getItem("srk-cart");if(saved)try{setCart(JSON.parse(saved))}catch{}},[]);useEffect(()=>{localStorage.setItem("srk-cart",JSON.stringify(cart))},[cart]);
-const categories=["All",...Array.from(new Set(products.map(p=>p.category)))],filtered=useMemo(()=>products.filter(p=>p.active&&(category==="All"||p.category===category)&&`${p.nameEn} ${p.nameTe}`.toLowerCase().includes(search.toLowerCase())),[products,category,search]),count=Object.values(cart).reduce((a,b)=>a+b,0),cartProducts=products.filter(p=>cart[p.id]);
-const change=(id:string,delta:number)=>setCart(c=>{const next={...c,[id]:Math.max(0,(c[id]||0)+delta)};if(!next[id])delete next[id];return next});
-async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);const f=new FormData(e.currentTarget),response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({customerName:f.get("name"),phone:f.get("phone"),village:f.get("village"),notes:f.get("notes"),mode,items:cartProducts.map(p=>({productId:p.id,quantity:cart[p.id]}))})}),data=await response.json();setBusy(false);if(response.ok){setOrderId(data.id);setCart({});setStep("success")}else alert(data.error||"Order could not be submitted")}
-if(step==="success")return <main className="success"><div className="success-mark"><Check/></div><p className="eyebrow">ORDER RECEIVED</p><h1>ఆర్డర్ అందింది!</h1><p>Your order has been sent to SRK Grocery.</p><div className="order-code"><small>ORDER NUMBER</small><strong>{orderId}</strong></div><button className="primary" onClick={()=>setStep("shop")}>Continue shopping</button></main>;
-return <main><header className="topbar"><button className="brand" onClick={()=>setStep("shop")}><span>SRK</span><div><b>Grocery</b><small>కిరాణా దుకాణం</small></div></button><a className="admin-link" href="/admin"><Store size={18}/>Store</a></header>
-{step==="shop"&&<><section className="hero"><p className="eyebrow">WHOLESALE & RETAIL</p><h1>మీ ఇంటి సరుకులు,<br/><em>సులభంగా ఆర్డర్ చేయండి.</em></h1><p>Everyday essentials from our village store. Select what you need—we&apos;ll confirm the price.</p><div className="mode"><button className={mode==="retail"?"active":""} onClick={()=>setMode("retail")}>Retail<span>రిటైల్</span></button><button className={mode==="wholesale"?"active":""} onClick={()=>setMode("wholesale")}>Wholesale<span>హోల్‌సేల్</span></button></div></section><section className="catalog"><div className="search"><Search/><input aria-label="Search products" placeholder="Search / సరుకులు వెతకండి" value={search} onChange={e=>setSearch(e.target.value)}/>{search&&<button onClick={()=>setSearch("")}><X/></button>}</div><div className="categories">{categories.map(c=><button key={c} className={category===c?"active":""} onClick={()=>setCategory(c)}>{c}<span>{categoryLabels[c]}</span></button>)}</div><div className="section-title"><div><p className="eyebrow">OUR CATALOG</p><h2>{category==="All"?"All essentials":category}</h2></div><span>{filtered.length} items</span></div><div className="grid">{filtered.map(p=><article className="product" key={p.id}><div className="product-art">{p.emoji}</div><div><h3>{p.nameTe}</h3><p>{p.nameEn}</p><small>Per {p.unit} · Price on confirmation</small></div>{cart[p.id]?<div className="qty"><button onClick={()=>change(p.id,-1)} aria-label="Reduce"><Minus/></button><b>{cart[p.id]}</b><button onClick={()=>change(p.id,1)} aria-label="Add"><Plus/></button></div>:<button className="add" onClick={()=>change(p.id,1)}><Plus/>Add</button>}</article>)}</div></section></>}
-{step==="cart"&&<section className="panel"><button className="back" onClick={()=>setStep("shop")}><ChevronLeft/>Continue shopping</button><p className="eyebrow">YOUR CART</p><h1>మీ ఆర్డర్</h1>{cartProducts.map(p=><article className="cart-row" key={p.id}><div className="cart-emoji">{p.emoji}</div><div className="grow"><h3>{p.nameTe}</h3><p>{p.nameEn} · {p.unit}</p></div><div className="qty"><button onClick={()=>change(p.id,-1)}><Minus/></button><b>{cart[p.id]}</b><button onClick={()=>change(p.id,1)}><Plus/></button></div><button className="trash" onClick={()=>change(p.id,-cart[p.id])}><Trash2/></button></article>)}<div className="cart-note">Prices will be confirmed by the store after receiving your order.</div><button className="primary wide" disabled={!count} onClick={()=>setStep("checkout")}>Continue to details</button></section>}
-{step==="checkout"&&<section className="panel"><button className="back" onClick={()=>setStep("cart")}><ChevronLeft/>Back to cart</button><p className="eyebrow">ALMOST DONE</p><h1>Delivery details</h1><form onSubmit={submit}><label>Name / పేరు<input name="name" required minLength={2} autoComplete="name"/></label><label>Phone / ఫోన్ నంబర్<input name="phone" required minLength={8} inputMode="tel" autoComplete="tel"/></label><label>Village or address / గ్రామం<input name="village" autoComplete="street-address"/></label><label>Notes / సూచనలు<textarea name="notes" rows={3} placeholder="Delivery instructions, preferred brand…"/></label><div className="summary"><b>{count} items</b><span>{mode==="wholesale"?"Wholesale":"Retail"} order</span></div><button className="primary wide" disabled={busy}>{busy?"Sending…":"Place order / ఆర్డర్ చేయండి"}</button></form></section>}
-{step==="shop"&&count>0&&<button className="cart-bar" onClick={()=>setStep("cart")}><span><ShoppingBag/>{count} items</span><b>View order</b></button>}</main>}
+
+import { useEffect, useMemo, useState } from "react";
+import { Check, ChevronLeft, Minus, Plus, Search, ShoppingBag, Store, Trash2, X } from "lucide-react";
+import type { Product } from "@/lib/catalog";
+import { categoryLabels } from "@/lib/catalog";
+
+type Cart = Record<string, number>;
+type Step = "shop" | "cart" | "checkout" | "success";
+type Customer = { name: string; phone: string; village: string };
+const blankCustomer: Customer = { name: "", phone: "", village: "" };
+
+export default function CatalogApp() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [cart, setCart] = useState<Cart>({});
+  const [customer, setCustomer] = useState<Customer>(blankCustomer);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+  const [step, setStep] = useState<Step>("shop");
+  const [orderId, setOrderId] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/products").then((r) => r.json()).then(setProducts);
+    try {
+      const savedCart = localStorage.getItem("srk-cart");
+      const savedCustomer = localStorage.getItem("srk-customer");
+      if (savedCart) setCart(JSON.parse(savedCart));
+      if (savedCustomer) setCustomer({ ...blankCustomer, ...JSON.parse(savedCustomer) });
+    } catch {}
+  }, []);
+  useEffect(() => { localStorage.setItem("srk-cart", JSON.stringify(cart)); }, [cart]);
+
+  const categories = ["All", ...Array.from(new Set(products.map((p) => p.category)))];
+  const filtered = useMemo(() => products.filter((p) => p.active && (category === "All" || p.category === category) && `${p.nameTe} ${p.nameEn}`.toLowerCase().includes(search.toLowerCase())), [products, category, search]);
+  const count = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
+  const cartProducts = products.filter((p) => cart[p.id]);
+  const change = (id: string, delta: number) => setCart((current) => { const next = { ...current, [id]: Math.max(0, (current[id] || 0) + delta) }; if (!next[id]) delete next[id]; return next; });
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true);
+    const form = new FormData(event.currentTarget);
+    const remembered = { ...customer, village: String(form.get("village") || "") };
+    localStorage.setItem("srk-customer", JSON.stringify(remembered));
+    const response = await fetch("/api/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ customerName: customer.name, phone: customer.phone, village: remembered.village, notes: form.get("notes"), items: cartProducts.map((p) => ({ productId: p.id, quantity: cart[p.id] })) }) });
+    const data = await response.json(); setBusy(false);
+    if (response.ok) { setOrderId(data.id); setCustomer(remembered); setCart({}); setStep("success"); }
+    else alert(data.error || "ఆర్డర్ పంపడం సాధ్యం కాలేదు");
+  }
+
+  if (step === "success") return <main className="success"><div className="success-mark"><Check /></div><p className="eyebrow">ఆర్డర్ అందింది</p><h1>ధన్యవాదాలు!</h1><p>మీ హోల్‌సేల్ ఆర్డర్ SRK కిరాణాకు పంపబడింది.</p><div className="order-code"><small>ఆర్డర్ నంబర్</small><strong>{orderId}</strong></div><button className="primary" onClick={() => setStep("shop")}>మరిన్ని సరుకులు చూడండి</button></main>;
+
+  return <main><header className="topbar"><button className="brand" onClick={() => setStep("shop")}><span>SRK</span><div><b>కిరాణా దుకాణం</b><small>Wholesale Grocery</small></div></button><a className="admin-link" href="/store"><Store size={18} />యజమాని</a></header>
+    {step === "shop" && <><section className="hero"><p className="eyebrow">హోల్‌సేల్ కిరాణా</p><h1>మీ దుకాణానికి కావలసిన సరుకులు,<br /><em>సులభంగా ఆర్డర్ చేయండి.</em></h1><p>కావలసిన వస్తువులు, పరిమాణం ఎంచుకోండి. ధరను మేము నిర్ధారిస్తాము.</p><div className="wholesale-badge">హోల్‌సేల్ మాత్రమే <span>Wholesale only</span></div></section><section className="catalog"><div className="search"><Search /><input aria-label="సరుకులు వెతకండి" placeholder="సరుకులు వెతకండి / Search products" value={search} onChange={(e) => setSearch(e.target.value)} />{search && <button onClick={() => setSearch("")}><X /></button>}</div><div className="categories">{categories.map((item) => <button key={item} className={category === item ? "active" : ""} onClick={() => setCategory(item)}>{categoryLabels[item]}<span>{item}</span></button>)}</div><div className="section-title"><div><p className="eyebrow">సరుకుల జాబితా</p><h2>{categoryLabels[category] || category}</h2></div><span>{filtered.length} వస్తువులు</span></div><div className="grid">{filtered.map((product) => <article className="product" key={product.id}><div className="product-art">{product.emoji}</div><div><h3>{product.nameTe}</h3><p>{product.nameEn}</p><small>ఒక్కో {product.unit} · ధర తరువాత నిర్ధారణ</small></div>{cart[product.id] ? <div className="qty"><button onClick={() => change(product.id, -1)} aria-label="తగ్గించండి"><Minus /></button><b>{cart[product.id]}</b><button onClick={() => change(product.id, 1)} aria-label="పెంచండి"><Plus /></button></div> : <button className="add" onClick={() => change(product.id, 1)}><Plus />జోడించండి</button>}</article>)}</div></section></>}
+    {step === "cart" && <section className="panel"><button className="back" onClick={() => setStep("shop")}><ChevronLeft />సరుకుల జాబితాకు తిరిగి</button><p className="eyebrow">మీ బండి</p><h1>మీ ఆర్డర్</h1>{cartProducts.map((product) => <article className="cart-row" key={product.id}><div className="cart-emoji">{product.emoji}</div><div className="grow"><h3>{product.nameTe}</h3><p>{product.nameEn} · {product.unit}</p></div><div className="qty"><button onClick={() => change(product.id, -1)}><Minus /></button><b>{cart[product.id]}</b><button onClick={() => change(product.id, 1)}><Plus /></button></div><button className="trash" onClick={() => change(product.id, -cart[product.id])}><Trash2 /></button></article>)}<div className="cart-note">ఆర్డర్ అందుకున్న తరువాత దుకాణం ధరను నిర్ధారిస్తుంది.</div><button className="primary wide" disabled={!count} onClick={() => setStep("checkout")}>వివరాలు నమోదు చేయండి</button></section>}
+    {step === "checkout" && <section className="panel"><button className="back" onClick={() => setStep("cart")}><ChevronLeft />ఆర్డర్‌కు తిరిగి</button><p className="eyebrow">చివరి దశ</p><h1>మీ వివరాలు</h1><form onSubmit={submit}><label>పేరు / Name<input name="name" required minLength={2} autoComplete="name" value={customer.name} onChange={(e) => setCustomer({ ...customer, name: e.target.value })} /></label><label>ఫోన్ నంబర్ / Phone<input name="phone" required minLength={8} inputMode="tel" autoComplete="tel" value={customer.phone} onChange={(e) => setCustomer({ ...customer, phone: e.target.value })} /></label><label>గ్రామం లేదా చిరునామా / Village<input name="village" autoComplete="street-address" defaultValue={customer.village} /></label><label>సూచనలు / Notes<textarea name="notes" rows={3} placeholder="బ్రాండ్ లేదా డెలివరీ సూచనలు…" /></label><div className="summary"><b>{count} వస్తువులు</b><span>హోల్‌సేల్ ఆర్డర్</span></div><button className="primary wide" disabled={busy}>{busy ? "పంపుతున్నాము…" : "ఆర్డర్ పంపండి"}</button></form></section>}
+    {step === "shop" && count > 0 && <button className="cart-bar" onClick={() => setStep("cart")}><span><ShoppingBag />{count} వస్తువులు</span><b>ఆర్డర్ చూడండి</b></button>}
+  </main>;
+}
