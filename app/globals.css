@@ -654,6 +654,7 @@ body {
   flex-wrap: wrap;
   gap: 10px;
 }
+.bi-text{display:inline-flex;flex-direction:column;line-height:1.2}.bi-text>small{font-size:.76em;font-weight:500;opacity:.72;margin-top:3px}.heading-en{display:block;font-size:.46em;line-height:1.25;font-weight:600;letter-spacing:0;opacity:.68;margin-top:5px}.hero-heading-en{color:#aebfb6!important;font-size:16px!important;margin-top:-8px}.eyebrow .bi-text>small{letter-spacing:.04em;text-transform:none}.primary .bi-text,.repeat-order .bi-text,.cart-bar .bi-text,.back .bi-text,.admin-link .bi-text{align-items:flex-start;text-align:left}.success>p .bi-text{align-items:center}.product .bi-text>small{font-size:11px}.summary .bi-text>small{font-size:11px}
 .wholesale-badge span {
   color: #b9c8c1;
   font-size: 14px;
