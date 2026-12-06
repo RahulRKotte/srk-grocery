@@ -4,9 +4,9 @@ import {
   ArrowLeft,
   LogOut,
   PackageCheck,
-  Printer,
   RefreshCw,
 } from "lucide-react";
+import PdfBillButton from "@/components/pdf-bill-button";
 type Item = {
   id: number;
   nameEn: string;
@@ -178,15 +178,7 @@ export default function AdminApp() {
                 </p>
               )}
               <div className="order-actions">
-                <a
-                  className="print-link"
-                  href={`/admin/orders/${order.id}/print`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Printer />
-                  ప్రింట్
-                </a>
+                <PdfBillButton order={order} />
                 <button className="primary" onClick={() => save(order)}>
                   మార్పులు సేవ్ చేయండి
                 </button>

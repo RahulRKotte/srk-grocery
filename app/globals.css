@@ -741,6 +741,8 @@ body {
   background: #edf2e9;
   text-decoration: none;
   font-weight: 700;
+  border: 0;
+  cursor: pointer;
 }
 .order-actions .print-link svg,
 .bill-controls svg {
@@ -852,6 +854,28 @@ body {
   margin-top: 5mm;
   padding-top: 4mm;
   font-size: 16px;
+}
+.pdf-capture-wrap {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 80mm;
+  background: #fff;
+  pointer-events: none;
+}
+.pdf-bill {
+  width: 80mm;
+  min-height: 110mm;
+  padding: 8mm 5mm;
+  background: #fff;
+  color: #111;
+  font-family: "Nirmala UI", "Noto Sans Telugu", Arial, sans-serif;
+}
+.pdf-spinner {
+  animation: pdf-spin 0.8s linear infinite;
+}
+@keyframes pdf-spin {
+  to { transform: rotate(360deg); }
 }
 @page {
   margin: 7mm;
