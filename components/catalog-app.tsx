@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   ChevronLeft,
   Minus,
+  Mic,
+  MicOff,
   Plus,
   RotateCcw,
   Search,
@@ -19,6 +21,18 @@ import { categoryLabels } from "@/lib/catalog";
 type Cart = Record<string, number>;
 type Step = "shop" | "cart" | "checkout" | "success";
 type Customer = { name: string; phone: string; village: string };
+type VoiceLanguage = "te-IN" | "en-IN";
+type SpeechRecognitionLike = {
+  lang: string;
+  interimResults: boolean;
+  continuous: boolean;
+  start: () => void;
+  stop: () => void;
+  onresult: ((event: { results: ArrayLike<{ 0: { transcript: string } }> }) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+};
+type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
 const blankCustomer: Customer = { name: "", phone: "", village: "" };
 const Bi = ({ te, en }: { te: React.ReactNode; en: React.ReactNode }) => (
   <span className="bi-text"><span>{te}</span><small>{en}</small></span>
@@ -34,6 +48,10 @@ export default function CatalogApp() {
   const [orderId, setOrderId] = useState("");
   const [busy, setBusy] = useState(false);
   const [lastOrder, setLastOrder] = useState<Cart | null>(null);
+  const [voiceLanguage, setVoiceLanguage] = useState<VoiceLanguage>("te-IN");
+  const [voiceSupported, setVoiceSupported] = useState(false);
+  const [listening, setListening] = useState(false);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   useEffect(() => {
     fetch("/api/products")
@@ -52,6 +70,14 @@ export default function CatalogApp() {
   useEffect(() => {
     localStorage.setItem("srk-cart", JSON.stringify(cart));
   }, [cart]);
+  useEffect(() => {
+    const voiceWindow = window as typeof window & {
+      SpeechRecognition?: SpeechRecognitionConstructor;
+      webkitSpeechRecognition?: SpeechRecognitionConstructor;
+    };
+    setVoiceSupported(Boolean(voiceWindow.SpeechRecognition || voiceWindow.webkitSpeechRecognition));
+    return () => recognitionRef.current?.stop();
+  }, []);
 
   const categories = [
     "All",
@@ -97,6 +123,38 @@ export default function CatalogApp() {
     );
     setCart(restored);
     setStep("cart");
+  }
+
+  function startVoiceSearch() {
+    if (listening) {
+      recognitionRef.current?.stop();
+      return;
+    }
+    const voiceWindow = window as typeof window & {
+      SpeechRecognition?: SpeechRecognitionConstructor;
+      webkitSpeechRecognition?: SpeechRecognitionConstructor;
+    };
+    const Recognition = voiceWindow.SpeechRecognition || voiceWindow.webkitSpeechRecognition;
+    if (!Recognition) {
+      alert("ఈ బ్రౌజర్‌లో వాయిస్ సెర్చ్ అందుబాటులో లేదు. / Voice search is not available in this browser.");
+      return;
+    }
+    const recognition = new Recognition();
+    recognition.lang = voiceLanguage;
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.onresult = (event) => {
+      const spokenText = event.results[0]?.[0]?.transcript?.trim();
+      if (spokenText) {
+        setSearch(spokenText);
+        setCategory("All");
+      }
+    };
+    recognition.onerror = () => setListening(false);
+    recognition.onend = () => setListening(false);
+    recognitionRef.current = recognition;
+    setListening(true);
+    recognition.start();
   }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -201,19 +259,40 @@ export default function CatalogApp() {
             </div>
           </section>
           <section className="catalog">
-            <div className="search">
-              <Search />
-              <input
-                aria-label="సరుకులు వెతకండి"
-                placeholder="సరుకులు వెతకండి / Search products"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              {search && (
-                <button onClick={() => setSearch("")}>
-                  <X />
+            <div className="search-row">
+              <div className="search">
+                <Search />
+                <input
+                  aria-label="సరుకులు వెతకండి / Search products"
+                  placeholder="సరుకులు వెతకండి / Search products"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+                {search && (
+                  <button onClick={() => setSearch("")} aria-label="Clear search">
+                    <X />
+                  </button>
+                )}
+              </div>
+              <div className="voice-search">
+                <label>
+                  <span className="sr-only">Voice search language</span>
+                  <select value={voiceLanguage} onChange={(event) => setVoiceLanguage(event.target.value as VoiceLanguage)}>
+                    <option value="te-IN">తెలుగు</option>
+                    <option value="en-IN">English</option>
+                  </select>
+                </label>
+                <button
+                  type="button"
+                  className={listening ? "listening" : ""}
+                  onClick={startVoiceSearch}
+                  disabled={!voiceSupported}
+                  aria-label={listening ? "Stop listening" : "Start voice search"}
+                >
+                  {listening ? <MicOff /> : <Mic />}
+                  <Bi te={listening ? "వింటోంది…" : "మాట్లాడండి"} en={listening ? "Listening…" : "Speak"} />
                 </button>
-              )}
+              </div>
             </div>
             <div className="categories">
               {categories.map((item) => (
