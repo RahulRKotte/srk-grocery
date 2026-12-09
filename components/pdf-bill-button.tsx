@@ -7,13 +7,7 @@ type BillOrder = {
   id: string;
   customerName: string;
   createdAt: string;
-  items: Array<{
-    id: number;
-    nameEn: string;
-    nameTe: string;
-    quantity: number;
-    unit: string;
-  }>;
+  items: Array<{ id: number; nameEn: string; nameTe: string; quantity: number; unit: string }>;
 };
 
 export default function PdfBillButton({ order }: { order: BillOrder }) {
@@ -34,25 +28,21 @@ export default function PdfBillButton({ order }: { order: BillOrder }) {
         scale: 2,
         useCORS: true,
       });
-      const pageWidth = 80;
-      const imageWidth = 70;
+      const pageWidth = 216;
+      const imageWidth = 216;
       const imageHeight = (canvas.height * imageWidth) / canvas.width;
-      const pageHeight = Math.max(110, imageHeight + 10);
-      const pdf = new jsPDF({
-        orientation: "portrait",
-        unit: "mm",
-        format: [pageWidth, pageHeight],
-      });
-      pdf.addImage(canvas.toDataURL("image/png"), "PNG", 5, 5, imageWidth, imageHeight);
+      const pageHeight = Math.max(279, imageHeight);
+      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: [pageWidth, pageHeight] });
+      pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, imageWidth, imageHeight);
       pdf.save(`${order.id}-bill.pdf`);
     } finally {
       setDownloading(false);
     }
   }
 
-  const date = new Date(order.createdAt).toLocaleDateString("en-IN", {
-    timeZone: "Asia/Kolkata",
-  });
+  const date = new Date(order.createdAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" });
+  const rows = Array.from({ length: Math.max(26, order.items.length) }, (_, index) => order.items[index] ?? null);
+  const totalQuantity = order.items.reduce((total, item) => total + item.quantity, 0);
 
   return (
     <>
@@ -63,19 +53,17 @@ export default function PdfBillButton({ order }: { order: BillOrder }) {
       <div className="pdf-capture-wrap" aria-hidden="true">
         <div className="pdf-bill" ref={billRef}>
           <header className="bill-head">
-            <span /><h1>{order.customerName}</h1><time>{date}</time>
+            <time>{date}</time><h1>{order.customerName}</h1><span />
           </header>
           <table className="bill-table">
-            <thead><tr><th>ధర</th><th>పరిమాణం</th><th>వస్తువు</th></tr></thead>
-            <tbody>{order.items.map((item) => (
-              <tr key={item.id}>
-                <td>&nbsp;</td>
-                <td>{item.quantity} {item.unit}</td>
-                <td><strong>{item.nameTe}</strong><small>{item.nameEn}</small></td>
+            <tbody>{rows.map((item, index) => (
+              <tr key={item?.id ?? `blank-${index}`}>
+                <td>{item ? `${item.quantity} ${item.unit}` : "\u00a0"}</td>
+                <td>{item && <><strong>{item.nameTe}</strong><small>{item.nameEn}</small></>}</td>
               </tr>
             ))}</tbody>
+            <tfoot><tr><td>{totalQuantity}</td><td>Total</td></tr></tfoot>
           </table>
-          <footer className="bill-total"><strong>మొత్తం / Total</strong><span>₹ __________</span></footer>
         </div>
       </div>
     </>

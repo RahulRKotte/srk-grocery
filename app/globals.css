@@ -814,36 +814,36 @@ body {
   color: #fff;
 }
 .bill-sheet {
-  width: 80mm;
+  width: min(216mm, 100%);
   max-width: 100%;
-  min-height: 170mm;
+  min-height: 279mm;
   margin: auto;
   background: #fff;
-  padding: 8mm 5mm;
+  padding: 5mm 0 8mm;
   box-shadow: 0 12px 40px #17352a20;
-  color: #111;
+  color: #858585;
 }
 .bill-head {
   display: grid;
   grid-template-columns: 1fr 2fr 1fr;
-  align-items: end;
-  border-bottom: 1.5px solid #111;
-  padding-bottom: 3mm;
-  margin-bottom: 3mm;
-  gap: 2mm;
+  align-items: center;
+  min-height: 12mm;
+  border-bottom: 1mm double #0000ff;
+  padding: 0 1mm 3mm;
+  gap: 3mm;
 }
 .bill-head h1 {
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1.2;
   text-align: center;
   margin: 0;
-  letter-spacing: 0;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 .bill-head time {
-  text-align: right;
-  font-size: 13px;
-  font-weight: 700;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 400;
   white-space: nowrap;
 }
 .bill-table {
@@ -851,60 +851,46 @@ body {
   border-collapse: collapse;
   table-layout: fixed;
 }
-.bill-table th,
 .bill-table td {
-  border-bottom: 1px solid #777;
-  padding: 3mm 1.5mm;
+  height: 9mm;
+  border-bottom: 0.25mm solid #0000ff;
+  padding: 1.2mm 1.5mm;
   text-align: left;
-  vertical-align: top;
-  font-size: 15px;
+  vertical-align: middle;
+  font-size: 16px;
+  font-weight: 400;
 }
-.bill-table th {
-  font-size: 13px;
-  font-weight: 800;
-  border-bottom: 1.5px solid #111;
+.bill-table td:first-child {
+  width: 55%;
+  padding-left: 48%;
+  white-space: nowrap;
 }
-.bill-table th:nth-child(1),
-.bill-table td:nth-child(1) {
-  width: 24%;
-}
-.bill-table th:nth-child(2),
-.bill-table td:nth-child(2) {
-  width: 28%;
-}
-.bill-table th:nth-child(3),
-.bill-table td:nth-child(3) {
-  width: 48%;
+.bill-table td:last-child {
+  width: 45%;
 }
 .bill-table td small {
-  display: block;
-  font-size: 11px;
-  color: #555;
-  margin-top: 1mm;
+  display: inline;
+  font-size: 12px;
+  color: #858585;
+  margin-left: 1.5mm;
 }
-.bill-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 2px solid #111;
-  margin-top: 5mm;
-  padding-top: 4mm;
-  font-size: 16px;
+.bill-table tfoot td {
+  height: 9mm;
 }
 .pdf-capture-wrap {
   position: fixed;
   left: -10000px;
   top: 0;
-  width: 80mm;
+  width: 216mm;
   background: #fff;
   pointer-events: none;
 }
 .pdf-bill {
-  width: 80mm;
-  min-height: 110mm;
-  padding: 8mm 5mm;
+  width: 216mm;
+  min-height: 279mm;
+  padding: 5mm 0 8mm;
   background: #fff;
-  color: #111;
+  color: #858585;
   font-family: "Nirmala UI", "Noto Sans Telugu", Arial, sans-serif;
 }
 .pdf-spinner {
@@ -929,7 +915,7 @@ body {
     display: none !important;
   }
   .bill-sheet {
-    width: 70mm;
+    width: 100%;
     max-width: none;
     min-height: 0;
     margin: 0 auto;

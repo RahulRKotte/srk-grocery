@@ -16,25 +16,27 @@ export default async function BillPrintPage({ params }: { params: Promise<{ id: 
   const items = await db.select().from(orderItems).where(eq(orderItems.orderId, order.id));
   const date = new Date(order.createdAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" });
 
+  const referenceRows = Array.from({ length: Math.max(26, items.length) }, (_, index) => items[index] ?? null);
+  const totalQuantity = items.reduce((total, item) => total + item.quantity, 0);
+
   return (
     <main className="bill-page">
       <PrintControls />
       <article className="bill-sheet" aria-label={`Bill for ${order.customerName}`}>
         <header className="bill-head">
-          <span aria-hidden="true" /><h1>{order.customerName}</h1><time dateTime={order.createdAt}>{date}</time>
+          <time dateTime={order.createdAt}>{date}</time><h1>{order.customerName}</h1><span aria-hidden="true" />
         </header>
         <table className="bill-table">
-          <thead><tr><th>ధర</th><th>పరిమాణం</th><th>వస్తువు</th></tr></thead>
-          <tbody>{items.map((item) => (
-            <tr key={item.id}>
-              <td className="bill-price" aria-label="Price left blank">&nbsp;</td>
-              <td>{item.quantity} {item.unit}</td>
-              <td><strong>{item.nameTe}</strong><small>{item.nameEn}</small></td>
+          <tbody>{referenceRows.map((item, index) => (
+            <tr key={item?.id ?? `blank-${index}`}>
+              <td>{item ? `${item.quantity} ${item.unit}` : "\u00a0"}</td>
+              <td>{item && <><strong>{item.nameTe}</strong><small>{item.nameEn}</small></>}</td>
             </tr>
           ))}</tbody>
+          <tfoot><tr><td>{totalQuantity}</td><td>Total</td></tr></tfoot>
         </table>
-        <footer className="bill-total"><strong>మొత్తం / Total</strong><span>₹ __________</span></footer>
       </article>
     </main>
   );
+
 }
