@@ -8,6 +8,13 @@
       "when": 1796506882815,
       "tag": "0000_tough_vanisher",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797113366012,
+      "tag": "0001_misty_mesmero",
+      "breakpoints": true
     }
   ]
 }

@@ -5,5 +5,8 @@ declare namespace Cloudflare {
     ADMIN_USERNAME?: string;
     ADMIN_PASSWORD_HASH?: string;
     ADMIN_SESSION_SECRET?: string;
+    CLOUDINARY_CLOUD_NAME?: string;
+    CLOUDINARY_API_KEY?: string;
+    CLOUDINARY_API_SECRET?: string;
   }
 }

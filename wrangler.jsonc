@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "srk-grocery",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-12-13",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "srk-grocery",
+			"database_id": "60d57080-a3a0-4b27-b1e6-61efe8f70374",
+			"migrations_dir": "drizzle",
+			"remote": true
+		}
+	],
+}
