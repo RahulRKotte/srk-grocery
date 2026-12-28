@@ -1,0 +1,359 @@
+[
+  {
+    "id": "sona-masoori-rice",
+    "product": "Sona Masoori Rice",
+    "source": "https://en.wikipedia.org/wiki/Sona_masuri_rice",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Sona-masuri.jpg/330px-Sona-masuri.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "basmati-rice",
+    "product": "Basmati Rice",
+    "source": "https://en.wikipedia.org/wiki/Basmati",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Khyma_and_Basmati_rice.jpg/330px-Khyma_and_Basmati_rice.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "brown-rice",
+    "product": "Brown Rice",
+    "source": "https://en.wikipedia.org/wiki/Brown_rice",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Reis_-_Sorte_C_voll.jpg/330px-Reis_-_Sorte_C_voll.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "parboiled-rice",
+    "product": "Parboiled Rice",
+    "source": "https://en.wikipedia.org/wiki/Parboiled_rice",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Riso_parboiled.jpg/330px-Riso_parboiled.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "flattened-rice",
+    "product": "Flattened Rice (Poha)",
+    "source": "https://en.wikipedia.org/wiki/Flattened_rice",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Poha.jpg/330px-Poha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "wheat",
+    "product": "Whole Wheat",
+    "source": "https://en.wikipedia.org/wiki/Wheat",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Vehn%C3%A4pelto_6.jpg/330px-Vehn%C3%A4pelto_6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "finger-millet",
+    "product": "Finger Millet (Ragi)",
+    "source": "https://en.wikipedia.org/wiki/Finger_millet",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Finger_millet_3_11-21-02.jpg/330px-Finger_millet_3_11-21-02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "pearl-millet",
+    "product": "Pearl Millet (Bajra)",
+    "source": "https://en.wikipedia.org/wiki/Pearl_millet",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Grain_millet%2C_early_grain_fill%2C_Tifton%2C_7-3-02.jpg/330px-Grain_millet%2C_early_grain_fill%2C_Tifton%2C_7-3-02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "sorghum",
+    "product": "Sorghum (Jowar)",
+    "source": "https://en.wikipedia.org/wiki/Sorghum",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Sorghum_bicolor03.jpg/330px-Sorghum_bicolor03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "maize",
+    "product": "Maize",
+    "source": "https://en.wikipedia.org/wiki/Maize",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Zea_mays_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-283.jpg/330px-Zea_mays_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-283.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "toor-dal",
+    "product": "Toor Dal",
+    "source": "https://en.wikipedia.org/wiki/Pigeon_pea",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Cajanus_cajan_Blanco1.167-cropped.jpg/330px-Cajanus_cajan_Blanco1.167-cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "urad-dal",
+    "product": "Urad Dal",
+    "source": "https://en.wikipedia.org/wiki/Vigna_mungo",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Black_gram.jpg/330px-Black_gram.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "moong-dal",
+    "product": "Moong Dal",
+    "source": "https://en.wikipedia.org/wiki/Mung_bean",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Mung_beans_%28Vigna_radiata%29.jpg/330px-Mung_beans_%28Vigna_radiata%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "chickpeas",
+    "product": "Chickpeas",
+    "source": "https://en.wikipedia.org/wiki/Chickpea",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chickpea_BNC.jpg/330px-Chickpea_BNC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "kidney-beans",
+    "product": "Kidney Beans (Rajma)",
+    "source": "https://en.wikipedia.org/wiki/Kidney_bean",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Red_Rajma_BNC.jpg/330px-Red_Rajma_BNC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "masoor-dal",
+    "product": "Masoor Dal",
+    "source": "https://en.wikipedia.org/wiki/Lentil",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/3_types_of_lentil.png/330px-3_types_of_lentil.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "black-eyed-peas",
+    "product": "Black-eyed Peas",
+    "source": "https://en.wikipedia.org/wiki/Black-eyed_pea",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Black-eyed_peas_close_up.jpg/330px-Black-eyed_peas_close_up.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "dried-peas",
+    "product": "Dried Peas",
+    "source": "https://en.wikipedia.org/wiki/Pea",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Doperwt_rijserwt_peulen_Pisum_sativum.jpg/330px-Doperwt_rijserwt_peulen_Pisum_sativum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "wheat-flour",
+    "product": "Wheat Flour (Atta)",
+    "source": "https://en.wikipedia.org/wiki/Atta_(flour)",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Atta_flour.jpg/330px-Atta_flour.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "rice-flour",
+    "product": "Rice Flour",
+    "source": "https://en.wikipedia.org/wiki/Rice_flour",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Two_kinds_of_rice_flour.jpg/330px-Two_kinds_of_rice_flour.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "semolina",
+    "product": "Semolina (Rava)",
+    "source": "https://en.wikipedia.org/wiki/Semolina",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Sa_semolina_far.jpg/330px-Sa_semolina_far.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "vermicelli",
+    "product": "Vermicelli",
+    "source": "https://en.wikipedia.org/wiki/Vermicelli",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Fideo_%28coiled_vermicelli%29.JPG/330px-Fideo_%28coiled_vermicelli%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "sago",
+    "product": "Sago (Sabudana)",
+    "source": "https://en.wikipedia.org/wiki/Sago",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Sago_%28Metroxylon_sagu%29_in_New_Guinea.jpg/330px-Sago_%28Metroxylon_sagu%29_in_New_Guinea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "sugar",
+    "product": "Sugar",
+    "source": "https://en.wikipedia.org/wiki/Sugar",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Sucre_blanc_cassonade_complet_rapadura.jpg/330px-Sucre_blanc_cassonade_complet_rapadura.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "jaggery",
+    "product": "Jaggery",
+    "source": "https://en.wikipedia.org/wiki/Jaggery",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Sa-indian-gud.jpg/330px-Sa-indian-gud.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "tamarind",
+    "product": "Tamarind",
+    "source": "https://en.wikipedia.org/wiki/Tamarind",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Tamarindus_indica_pods.JPG/330px-Tamarindus_indica_pods.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "papad",
+    "product": "Papad",
+    "source": "https://en.wikipedia.org/wiki/Papadam",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Roasted_Papad_-_Howrah_2013-11-02_4068.jpg/330px-Roasted_Papad_-_Howrah_2013-11-02_4068.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "coconut-oil",
+    "product": "Coconut Oil",
+    "source": "https://en.wikipedia.org/wiki/Coconut_oil",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Coconut_and_oil.jpg/330px-Coconut_and_oil.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "ghee",
+    "product": "Ghee",
+    "source": "https://en.wikipedia.org/wiki/Ghee",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Food_Fair_%282025%29_11.jpg/330px-Food_Fair_%282025%29_11.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "chilli-powder",
+    "product": "Chilli Powder",
+    "source": "https://en.wikipedia.org/wiki/Chili_powder",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/BolivianChilePowder2.JPG/330px-BolivianChilePowder2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "turmeric",
+    "product": "Turmeric Powder",
+    "source": "https://en.wikipedia.org/wiki/Turmeric",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Turmeric_inflorescence.jpg/330px-Turmeric_inflorescence.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "coriander",
+    "product": "Coriander",
+    "source": "https://en.wikipedia.org/wiki/Coriander",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg/330px-Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "cumin",
+    "product": "Cumin Seeds",
+    "source": "https://en.wikipedia.org/wiki/Cumin",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Cuminum_cyminum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-198.jpg/330px-Cuminum_cyminum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-198.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "mustard",
+    "product": "Mustard Seeds",
+    "source": "https://en.wikipedia.org/wiki/Mustard_seed",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Mustard.png/330px-Mustard.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "black-pepper",
+    "product": "Black Pepper",
+    "source": "https://en.wikipedia.org/wiki/Black_pepper",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg/330px-Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "fenugreek",
+    "product": "Fenugreek Seeds",
+    "source": "https://en.wikipedia.org/wiki/Fenugreek",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Illustration_Trigonella_foenum-graecum0_clean.jpg/330px-Illustration_Trigonella_foenum-graecum0_clean.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "cardamom",
+    "product": "Cardamom",
+    "source": "https://en.wikipedia.org/wiki/Cardamom",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg/330px-02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "cloves",
+    "product": "Cloves",
+    "source": "https://en.wikipedia.org/wiki/Clove",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Syzygium_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-030.jpg/330px-Syzygium_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-030.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "cinnamon",
+    "product": "Cinnamon",
+    "source": "https://en.wikipedia.org/wiki/Cinnamon",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Cinnamomum_verum_spices.jpg/330px-Cinnamomum_verum_spices.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "garam-masala",
+    "product": "Garam Masala",
+    "source": "https://en.wikipedia.org/wiki/Garam_masala",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Garammasalaphoto.jpg/330px-Garammasalaphoto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "onion",
+    "product": "Onion",
+    "source": "https://en.wikipedia.org/wiki/Onion",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/330px-Mixed_onions.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "tomato",
+    "product": "Tomato",
+    "source": "https://en.wikipedia.org/wiki/Tomato",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/330px-Tomato_je.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "garlic",
+    "product": "Garlic",
+    "source": "https://en.wikipedia.org/wiki/Garlic",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/39/Allium_sativum_Woodwill_1793.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "ginger",
+    "product": "Ginger",
+    "source": "https://en.wikipedia.org/wiki/Ginger",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Koeh-146-no_text.jpg/330px-Koeh-146-no_text.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "green-chilli",
+    "product": "Green Chilli",
+    "source": "https://en.wikipedia.org/wiki/Chili_pepper",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Madame_Jeanette_and_other_chillies.jpg/330px-Madame_Jeanette_and_other_chillies.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "brinjal",
+    "product": "Brinjal",
+    "source": "https://en.wikipedia.org/wiki/Eggplant",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Solanum_melongena_24_08_2012_%281%29.JPG/330px-Solanum_melongena_24_08_2012_%281%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "okra",
+    "product": "Okra",
+    "source": "https://en.wikipedia.org/wiki/Okra",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hong_Kong_Okra_Aug_25_2012.JPG/330px-Hong_Kong_Okra_Aug_25_2012.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "cabbage",
+    "product": "Cabbage",
+    "source": "https://en.wikipedia.org/wiki/Cabbage",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Cabbage_and_cross_section_on_white.jpg/330px-Cabbage_and_cross_section_on_white.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "cauliflower",
+    "product": "Cauliflower",
+    "source": "https://en.wikipedia.org/wiki/Cauliflower",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Chou-fleur_02.jpg/330px-Chou-fleur_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "carrot",
+    "product": "Carrot",
+    "source": "https://en.wikipedia.org/wiki/Carrot",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/330px-Vegetable-Carrot-Bundle-wStalks.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  },
+  {
+    "id": "beetroot",
+    "product": "Beetroot",
+    "source": "https://en.wikipedia.org/wiki/Beetroot",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Detroitdarkredbeets.png/330px-Detroitdarkredbeets.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "provider": "Wikimedia/Wikipedia"
+  }
+]
